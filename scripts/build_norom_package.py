@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage the ROM-free Windows package for the Ranma no Violin port.
+"""Stage the ROM-free Windows package for the 《亂馬1/2 朱貓團的秘寶》 port.
 
 The package contains the executable, the launcher scripts, the two IPS
 patches and the tooling -- but no ROM image at all. The player drops the
@@ -25,10 +25,10 @@ ROM_HINT = """呢個資料夾係故意留空嘅。
   roms\\ranma_jp.sfc     日文原版（簡體／繁體漢化會由 EXE 自動產生）
 
 原版 ROM 校驗（一定要對得上先 patch 得到）：
-  大小 1,572,864 bytes / CRC32 fb500926
-  MD5 5b042f9443d8338e0eb7e2604f9a3363
-  SHA1 9a1451c46b10d1c6b85f1bbd9825805d9171fb2d
-  SHA256 078b9c48524ec20a0ce4bde69c581e446dcacb28033574e344801b4fd2872ad7
+  大小 1,572,864 bytes / CRC32 b473f453
+  MD5 9cb721e6323e8b0560d8284a70bc871d
+  SHA1 9b5bb4b1d71e9fc566d9f8bb7d16431005d7b701
+  SHA256 98a7d94481ba3caae94693c2d3a28dd54a4388a9d459975999d473becef477b6
 
 詳情睇 README_ZH.txt。
 """
@@ -146,7 +146,7 @@ def stage():
     # The patches and the patch tool.
     patches = os.path.join(SRC, "patches")
     os.makedirs(patches)
-    for name in ("Ranma_ZH-CN.ips", "Ranma_ZH-TW.ips", "IPS格式說明.txt"):
+    for name in ("Ranma_ZH-CN_v2.7.ips", "Ranma_ZH-TW_v2.7.ips", "IPS格式說明.txt"):
         src = os.path.join(ROOT, "patches", name)
         if os.path.exists(src):
             shutil.copy2(src, patches)
