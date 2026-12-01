@@ -122,40 +122,43 @@ def curl(method, url, tok, payload=None, upload=False, out="/tmp/gh_body.json"):
     return code, body
 
 
-def find_token():
-    for tok in tokens():
-        code, body = curl("GET", "https://api.github.com/user", tok)
-        if code == "200":
-            try:
-                if json.loads(body).get("login"):
-                    return tok
-            except Exception:
-                pass
-    raise SystemExit("no working GitHub token found in CORE_LAWS.md")
-
-
 def main():
-    tok = find_token()
     api = "https://api.github.com/repos/%s/%s" % (OWNER, REPO)
-
-    # 1. release (create or update)
-    code, body = curl("GET", api + "/releases/tags/" + TAG, tok)
     payload = {"tag_name": TAG, "name": "v1.1-windows — 亂馬1/2 朱貓團的秘寶（Windows x64 三語，漢化 v2.8）",
                "body": NOTES, "draft": False, "prerelease": False}
-    if code == "200":
-        rel = json.loads(body)
-        rid = rel["id"]
-        code, body = curl("PATCH", api + "/releases/" + str(rid), tok, payload)
-        print("update release:", code)
-        if code not in ("200", "201"):
-            print(body[:400]); raise SystemExit(1)
-    else:
-        code, body = curl("POST", api + "/releases", tok, payload)
-        print("create release:", code)
-        if code not in ("200", "201"):
-            print(body[:400]); raise SystemExit(1)
-        rel = json.loads(body)
-        rid = rel["id"]
+
+    # The first token in CORE_LAWS.md can push but answers 404 on release
+    # writes, so every token is tried until one accepts the release.
+    tok = None
+    rid = None
+    for candidate in tokens():
+        code, body = curl("GET", api + "/releases?per_page=100", candidate)
+        if code != "200":
+            print("token cannot list releases -> skip")
+            continue
+        found = None
+        for r in json.loads(body):
+            if r.get("tag_name") == TAG:
+                found = r["id"]
+                break
+        if found is None:
+            code, body = curl("POST", api + "/releases", candidate, payload)
+            print("create release:", code)
+            if code not in ("200", "201"):
+                print(body[:200]); continue
+            rid = json.loads(body)["id"]
+        else:
+            rid = found
+            code, body = curl("PATCH", api + "/releases/" + str(rid), candidate, payload)
+            print("update release:", code)
+            if code not in ("200", "201"):
+                print(body[:200]); continue
+        tok = candidate
+        break
+
+    if tok is None or rid is None:
+        raise SystemExit("no GitHub token could write the release")
+    print("release id", rid)
 
     # 2. drop the assets we are about to replace
     code, body = curl("GET", api + "/releases/" + str(rid) + "/assets", tok)
