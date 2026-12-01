@@ -66,14 +66,14 @@ PPU、DMA、音效）喺 PC 上重新編譯 / 模擬，唔係逐幀錄影，所�
 如果你想自己控制補丁流程（或者想用其他版本嘅補丁）：
 
   patches\
-    Ranma_ZH-CN_v2.7.ips        简体中文補丁
-    Ranma_ZH-TW_v2.7.ips        繁體中文補丁
+    Ranma_ZH-CN_v2.8.ips        简体中文補丁
+    Ranma_ZH-TW_v2.8.ips        繁體中文補丁
     ips_tool.py             打補丁工具（無任何 dependency，python3 就行）
     打補丁.bat              一鍵打補丁（Windows，需要 Python 3，可揀語言）
     IPS格式說明.txt         IPS 格式同呢次翻譯用嘅偏移規則
 
   手動指令：
-      python3 patches\ips_tool.py apply roms\ranma_jp.sfc patches\Ranma_ZH-CN_v2.7.ips roms\ranma_cn.sfc
+      python3 patches\ips_tool.py apply roms\ranma_jp.sfc patches\Ranma_ZH-CN_v2.8.ips roms\ranma_cn.sfc
 
   注意：呢兩個補丁用嘅係【絕對偏移】，而補丁會寫入 1.5 MB 原版ROM 冇嘅
   bank，所以工具會先把原版擴容到 4 MB（新增部分填 0）再套用補丁。

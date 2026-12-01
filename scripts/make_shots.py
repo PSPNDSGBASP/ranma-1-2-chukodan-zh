@@ -12,7 +12,7 @@ SRC = "/tmp/shots"
 OUT = "/home/ashleyyan/.openclaw/workspace/projects/ranma-recomp/docs/screenshots"
 CJK_TTC = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 CJK_INDEX = 3          # 3 = Noto Sans CJK TC (Traditional Chinese)
-LANGS = [("jp", "日本語 (Original)"), ("cn", "简体中文 (ZH-CN v2.7)"), ("tw", "繁體中文 (ZH-TW v2.7)")]
+LANGS = [("jp", "日本語 (Original)"), ("cn", "简体中文 (ZH-CN v2.8)"), ("tw", "繁體中文 (ZH-TW v2.8)")]
 SCENES = ["01_boot", "03", "04"]
 
 os.makedirs(OUT, exist_ok=True)
@@ -55,7 +55,7 @@ tiles = {(c, s): crop(os.path.join(SRC, f"{c}_{s}.png")).resize((480, 360), Imag
 
 if tiles:
     cw, ch = 480, 360
-    W = 210 + len(SCENES) * (cw + 16) + 16
+    W = 300 + len(SCENES) * (cw + 16) + 16
     H = 100 + len(LANGS) * (ch + 44) + 16
     m = Image.new("RGB", (W, H), (18, 18, 22))
     d = ImageDraw.Draw(m)
@@ -67,6 +67,6 @@ if tiles:
         for c, scene in enumerate(SCENES):
             t = tiles.get((code, scene))
             if t:
-                m.paste(t, (210 + c * (cw + 16), y))
+                m.paste(t, (300 + c * (cw + 16), y))
     m.save(os.path.join(OUT, "compare_three_langs.png"))
     print("wrote compare_three_langs.png", m.size)

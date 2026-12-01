@@ -29,8 +29,8 @@ def emit(path, name):
 
 
 def main():
-    cn = os.path.join(ROOT, "patches", "Ranma_ZH-CN.ips")
-    tw = os.path.join(ROOT, "patches", "Ranma_ZH-TW.ips")
+    cn = os.path.join(ROOT, "patches", "Ranma_ZH-CN_v2.8.ips")
+    tw = os.path.join(ROOT, "patches", "Ranma_ZH-TW_v2.8.ips")
     out = os.path.join(ROOT, "src", "patch_data.h")
     with open(out, "w", encoding="utf-8") as f:
         f.write(emit(cn, "kIpsZhCn"))

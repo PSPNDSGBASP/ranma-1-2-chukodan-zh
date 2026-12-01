@@ -38,8 +38,8 @@ BASE_SHA256 = "98a7d94481ba3caae94693c2d3a28dd54a4388a9d459975999d473becef477b6"
 
 # The patched 4 MB images.
 OUT = {
-    "Ranma_ZH-CN_v2.7.ips": (0x89ADF9DF, "583e7321357457d021244b1026e6ec77c46019d1d2d671f51478098b58b5c0b1"),
-    "Ranma_ZH-TW_v2.7.ips": (0xC0E0BD78, "9fb7f7e78b1d8f71bfbff08646026868ff5c92dd4fc1a8a4f70eec710e98ef5b"),
+    "Ranma_ZH-CN_v2.8.ips": (0x8DE54CC8, "edb2d324a7f2c2522524396cdeff2f81e5e6b8cddd6442d38158a27051f3bc75"),
+    "Ranma_ZH-TW_v2.8.ips": (0x03B5EBFC, "134f8eb0e227ad99bdc6f5948d24d691ea9d28ab57f505c200158f1bdf56fd91"),
 }
 
 

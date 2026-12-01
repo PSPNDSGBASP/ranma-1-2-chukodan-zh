@@ -60,7 +60,7 @@ if "%PY%"=="" (
 )
 
 echo.
-echo   ==== 《魔法提琴手》漢化補丁工具 ====
+echo   ==== 《亂馬1/2 朱貓團的秘寶》漢化補丁工具 ====
 echo.
 echo   請選擇語言版本：
 echo     1 = 简体中文 (Simplified Chinese)
@@ -69,8 +69,8 @@ echo.
 set SEL=
 set /p SEL=輸入 1 / 2 再按 Enter:
 
-if "%SEL%"=="1" (set IPS=Ranma_ZH-CN.ips& set OUT=ranma_cn.sfc& set LANGNAME=简体中文)
-if "%SEL%"=="2" (set IPS=Ranma_ZH-TW.ips& set OUT=ranma_tw.sfc& set LANGNAME=繁體中文)
+if "%SEL%"=="1" (set IPS=Ranma_ZH-CN_v2.8.ips& set OUT=ranma_cn.sfc& set LANGNAME=简体中文)
+if "%SEL%"=="2" (set IPS=Ranma_ZH-TW_v2.8.ips& set OUT=ranma_tw.sfc& set LANGNAME=繁體中文)
 if "!IPS!"=="" (
   echo   冇揀到版本，掰啦。
   pause
@@ -100,12 +100,12 @@ if not exist "!BASE!" (
 if not exist "..\\roms" mkdir "..\\roms"
 
 echo.
-echo   正在打補丁（會自動把 1.5 MB 原版擴容到 2 MB 再套用 IPS）...
+echo   正在打補丁（會自動把 1.5 MB 原版擴容到 4 MB 再套用 IPS）...
 %PY% ips_tool.py apply "!BASE!" "!IPS!" "..\\roms\\!OUT!"
 if errorlevel 1 (
   echo.
   echo   補丁失敗。請檢查原版 ROM 係咪乾淨嘅日版 1.5 MB 檔
-  echo   （CRC32 應該係 fb500926）。
+  echo   （CRC32 應該係 b473f453）。
   pause
   exit /b 1
 )
@@ -146,7 +146,7 @@ def stage():
     # The patches and the patch tool.
     patches = os.path.join(SRC, "patches")
     os.makedirs(patches)
-    for name in ("Ranma_ZH-CN_v2.7.ips", "Ranma_ZH-TW_v2.7.ips", "IPS格式說明.txt"):
+    for name in ("Ranma_ZH-CN_v2.8.ips", "Ranma_ZH-TW_v2.8.ips", "IPS格式說明.txt"):
         src = os.path.join(ROOT, "patches", name)
         if os.path.exists(src):
             shutil.copy2(src, patches)

@@ -31,6 +31,7 @@
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
 #include <stdlib.h>
+#include <string.h>
 
 #ifndef __ANDROID__
 #define SDL_MAIN_HANDLED 1
@@ -50,8 +51,8 @@
  * player may run any of them from the same executable. */
 static const SnesRomRevision kRomRevisions[] = {
   { "Ranma 1/2 - Japanese (original)", "98a7d94481ba3caae94693c2d3a28dd54a4388a9d459975999d473becef477b6", NULL, NULL, NULL },
-  { "Ranma 1/2 - Simplified Chinese (ZH-CN v2.7)", "583e7321357457d021244b1026e6ec77c46019d1d2d671f51478098b58b5c0b1", NULL, NULL, NULL },
-  { "Ranma 1/2 - Traditional Chinese (ZH-TW v2.7)", "9fb7f7e78b1d8f71bfbff08646026868ff5c92dd4fc1a8a4f70eec710e98ef5b", NULL, NULL, NULL },
+  { "Ranma 1/2 - Simplified Chinese (ZH-CN v2.8)", "edb2d324a7f2c2522524396cdeff2f81e5e6b8cddd6442d38158a27051f3bc75", NULL, NULL, NULL },
+  { "Ranma 1/2 - Traditional Chinese (ZH-TW v2.8)", "134f8eb0e227ad99bdc6f5948d24d691ea9d28ab57f505c200158f1bdf56fd91", NULL, NULL, NULL },
 };
 
 static const SnesDesktopHostGame kGameHost = {
@@ -88,15 +89,27 @@ int main(int argc, char **argv)
     char *rom = ranma_choose_language_rom(argc, argv);
     if (!rom) return snesrecomp_desktop_main(&kGameHost, argc, argv);
 
-    /* Hand the chosen ROM to the framework as the positional argument. */
-    int n = argc + 1;
+    /* Hand the chosen ROM to the framework as the positional argument.
+     * The framework rejects options it does not know, so our own --lang
+     * (and its value) are stripped before the command line is handed on. */
+    int n = 1;
+    for (int i = 1; i < argc; ++i) {
+        if (argv[i] && !strcmp(argv[i], "--lang")) { i++; continue; }
+        if (argv[i] && !strncmp(argv[i], "--lang=", 7)) continue;
+        n++;
+    }
     char **nargv = (char **)malloc(sizeof(char *) * (size_t)(n + 1));
     if (!nargv) { free(rom); return snesrecomp_desktop_main(&kGameHost, argc, argv); }
     nargv[0] = argv[0];
     nargv[1] = rom;
-    for (int i = 1; i < argc; ++i) nargv[i + 1] = argv[i];
-    nargv[n] = NULL;
-    int rc = snesrecomp_desktop_main(&kGameHost, n, nargv);
+    int k = 2;
+    for (int i = 1; i < argc; ++i) {
+        if (argv[i] && !strcmp(argv[i], "--lang")) { i++; continue; }
+        if (argv[i] && !strncmp(argv[i], "--lang=", 7)) continue;
+        nargv[k++] = argv[i];
+    }
+    nargv[k] = NULL;
+    int rc = snesrecomp_desktop_main(&kGameHost, k, nargv);
     free(nargv);
     free(rom);
     return rc;
