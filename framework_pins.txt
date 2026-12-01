@@ -1,0 +1,11 @@
+snesrecomp=22c01ef12cc94767451d0b218e4fc341bc19043e
+
+# `snesrecomp/` is vendored (see .gitignore) and is NOT committed, so this pin
+# is the record of which framework revision the port was built against.
+#
+# Verified identical (source-wise) to the vendored copy in projects/motteke-recomp
+# (2026-11-30 diff: only recompiler-rs build artifacts differed).
+#
+# REQUIRED: apply patches/framework/rdnmi_vblank_poll_fix.patch after checkout.
+# Without it the built exe deadlocks right after the JALECO logo on this title
+# (see docs/HANG_DIAGNOSIS.md).

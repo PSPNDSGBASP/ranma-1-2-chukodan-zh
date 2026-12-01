@@ -1,0 +1,103 @@
+/*
+ * ranma-recomp — desktop host shim.
+ *
+ * Identity and hooks, nothing else. The host itself is the framework's
+ * (snesrecomp/runner/src/desktop/host_main.h): the pre-boot launcher, ROM
+ * resolution and digest checks, config.ini and keybinds.ini, the window and
+ * the SDL / OpenGL presenters, audio, gamepads, the in-game save-state
+ * browser and rewind filmstrip, the OSD, the pacing clock, crash handlers and
+ * the post-mortem report, mod packages, Generate & rebuild, and the netplay
+ * barrier when the project is built with it. A fix there reaches this
+ * project on a submodule pull; nothing in this file needs to change for it.
+ *
+ * This file used to BE the host -- a ~700-line copy made at scaffold time --
+ * so every project scaffolded before a fix kept the bug. Two ports of the
+ * same game, a week apart, had different hosts.
+ *
+ * Nothing here ever ships a ROM. The player supplies one; the host makes
+ * that easy (launcher, then positional argument, then a copy beside the
+ * executable, then the rom.cfg cache, then a file picker) and checks what it
+ * is handed against the digests in rom_identity.txt.
+ *
+ * Grow this file only with what is specific to THIS title: a custom
+ * presenter (prepare_frame / draw_frame), an SPC player, a pacing rule
+ * (keep_pacing_debt), a Mods provider. See SnesDesktopHostGame for the
+ * complete list of hooks and what each is for.
+ */
+
+#include "host_main.h"
+#include "game_rtl.h"
+#include "lang_chooser.h"
+#include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
+
+#include <stdlib.h>
+
+#ifndef __ANDROID__
+#define SDL_MAIN_HANDLED 1
+#endif
+#include "desktop/sdl_compat.h"
+#ifdef __ANDROID__
+/* SDLActivity loads libmain.so and dlsyms its SDL_main. */
+#define main SDL_main
+#endif
+
+#ifndef SNES_GAME_VERSION
+#define SNES_GAME_VERSION "dev"
+#endif
+
+/* The three localized dumps this port ships. The framework verifies a ROM it
+ * is handed against this catalog (and the digest in rom_identity.txt), so a
+ * player may run any of them from the same executable. */
+static const SnesRomRevision kRomRevisions[] = {
+  { "Ranma 1/2 - Japanese (original)", "98a7d94481ba3caae94693c2d3a28dd54a4388a9d459975999d473becef477b6", NULL, NULL, NULL },
+  { "Ranma 1/2 - Simplified Chinese (ZH-CN v2.7)", "583e7321357457d021244b1026e6ec77c46019d1d2d671f51478098b58b5c0b1", NULL, NULL, NULL },
+  { "Ranma 1/2 - Traditional Chinese (ZH-TW v2.7)", "9fb7f7e78b1d8f71bfbff08646026868ff5c92dd4fc1a8a4f70eec710e98ef5b", NULL, NULL, NULL },
+};
+
+static const SnesDesktopHostGame kGameHost = {
+    .display_name        = "Ranma 1/2 - Akanekodan (亂馬1/2 朱貓團的秘寶)",
+    .window_title        = "Ranma 1/2 - Akanekodan (亂馬1/2 朱貓團的秘寶)",
+    .region              = SNESRECOMP_ROM_REGION,
+    .rom_file            = SNESRECOMP_ROM_FILE,
+    .expected_sha256_hex = SNESRECOMP_ROM_EXPECTED_SHA256,
+    .expected_crc32_hex  = SNESRECOMP_ROM_EXPECTED_CRC32,
+    .game_id             = SNESRECOMP_ROM_GAME_ID,
+    .build_version       = SNES_GAME_VERSION,
+    .game_info           = &kGameInfo,
+    .num_players         = 2,
+    /* Ctrl+L opens the in-game launcher (the framework binds it only when
+     * this is set). Needed for the netplay lobby: the launcher is where a
+     * match is set up, and SkipLauncher = 1 in config.ini boots straight
+     * into the game. */
+    .in_game_launcher    = 1,
+    /* Every localized dump this build accepts (see kRomRevisions). */
+    .rom_revisions      = kRomRevisions,
+    .num_rom_revisions  = (int)(sizeof(kRomRevisions) / sizeof(kRomRevisions[0])),
+    /* Battery-backed SRAM shows the launcher's SAVES panel. Leave NULL for a
+     * title without one. The path is exe-relative. */
+    .sram_path           = "saves/save.srm",
+};
+
+#ifndef __ANDROID__
+#undef main   /* desktop: keep plain main() even if SDL_main.h remapped it */
+#endif
+int main(int argc, char **argv)
+{
+    /* Three localized dumps ship with this port; the player picks one
+     * before the game starts. A ROM named on the command line wins. */
+    char *rom = ranma_choose_language_rom(argc, argv);
+    if (!rom) return snesrecomp_desktop_main(&kGameHost, argc, argv);
+
+    /* Hand the chosen ROM to the framework as the positional argument. */
+    int n = argc + 1;
+    char **nargv = (char **)malloc(sizeof(char *) * (size_t)(n + 1));
+    if (!nargv) { free(rom); return snesrecomp_desktop_main(&kGameHost, argc, argv); }
+    nargv[0] = argv[0];
+    nargv[1] = rom;
+    for (int i = 1; i < argc; ++i) nargv[i + 1] = argv[i];
+    nargv[n] = NULL;
+    int rc = snesrecomp_desktop_main(&kGameHost, n, nargv);
+    free(nargv);
+    free(rom);
+    return rc;
+}

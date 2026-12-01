@@ -1,0 +1,27 @@
+# ROM identity for ranma-recomp — the single source of truth.
+#
+# Read by three consumers, so a revision change is made once, here:
+#   - the build   (CMake generates snesrecomp_rom_identity.h from this file)
+#   - tools/regen.sh
+#   - .github/workflows/release.yml
+#
+# Format is `key = value`, one per line; `#` starts a comment.
+
+display_name    = ranma-recomp
+rom_file        = ranma_jp.sfc
+# 《亂馬 朱貓團的秘寶》(Ranma 1/2 - Akanekodan Teki Hihou), clean Japanese
+# dump: 1.5 MB, LoROM. The Chinese translations ship as IPS patches that
+# expand it to 4 MB (the Chinese font and the new 65c816 code live in the
+# added banks); the executable applies them at run time, so the player only
+# ever needs this original image. The patched dumps have their own digests
+# (see src/main.c's revision catalog).
+expected_crc32  = b473f453
+expected_md5    = 9cb721e6323e8b0560d8284a70bc871d
+expected_sha1   = 9b5bb4b1d71e9fc566d9f8bb7d16431005d7b701
+expected_sha256 = 98a7d94481ba3caae94693c2d3a28dd54a4388a9d459975999d473becef477b6
+rom_size        = 1572864
+mapping         = lorom
+region          = JPN
+# What a mod package's [[target]] game_id must name to apply to this title
+# (snesrecomp/docs/MOD_PACKAGES.md). Stable across revisions on purpose.
+game_id         = ranmarecomp-jpn

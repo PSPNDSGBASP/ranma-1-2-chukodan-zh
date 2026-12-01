@@ -1,0 +1,75 @@
+IPS 補丁格式說明 —— 《亂馬1/2 朱貓團的秘寶》 (《らんま1/2 赤猫技風法》) 漢化
+
+《《亂馬1/2 朱貓團的秘寶》》(Ranma 1/2 - Akanekodan Teki Hihou) 漢化補丁格式
+（簡體 ZH-CN v2.7 / 繁體 ZH-TW v2.7）：
+
+  3 bytes  offset  （24-bit big-endian，目標 ROM 內的絕對位置）
+  2 bytes  length
+  N bytes  data
+  （length == 0 代表 RLE：2 bytes count + 1 byte value）
+  頭 5 bytes = "PATCH"，最後 3 bytes = "EOF"
+
+offset 係絕對位置，所以所有主流 patch 工具都可以直接用：
+Rom Patcher JS、Flips、Lunar IPS、Mednafen、fceugx、mGBA/VBA 等等
+（以上工具全部用 absolute offset 語義）。
+
+⚠️ 呢個補丁有樣特別：佢唔係打落原始 1.5MB 卡帶，
+   而係打落「擴容到 4MB」嘅版本。
+
+  原因：漢化用嘅中文字型同新寫嘅 65c816 程式要擺喺
+        原版卡帶冇嘅 bank（LoROM bank $30+），所以要先把 ROM
+        由 1.5MB 擴到 4MB（新增嗰 2.5MB 全部係 0x00）。
+
+  正確次序：
+
+    1.5MB 乾淨日版 ROM  →  補 2.5MB 0x00  →  4MB  →  套 IPS  →  4MB
+
+  如果你用 Flips / Lunar IPS 直接打落 1.5MB 檔，輸出會得返
+  2,097,152 bytes 左右，SNES 內部 checksum 會唔對，
+  部分 emulator 會當成壞 ROM。本包附嘅 ips_tool.py 會自動
+  做齊「擴容 + 打補丁」，唔使你操心。
+
+◆ 用法一：ips_tool.py（推薦，無任何 dependency，python3 就行）
+
+    python3 ips_tool.py apply "原版.sfc" Ranma_ZH-CN_v2.7.ips 輸出.sfc
+
+    兩個補丁用法一樣，換 IPS 檔名就得：
+      Ranma_ZH-CN_v2.7.ips → ranma_cn.sfc（簡體）
+      Ranma_ZH-TW_v2.7.ips → ranma_tw.sfc（繁體）
+
+    佢會先驗原版 ROM 嘅 CRC32，再擴容、打補丁，最後驗 SNES checksum
+    同輸出檔嘅 CRC32/SHA256。
+
+    檢查一個已經打好嘅 ROM：
+
+    python3 ips_tool.py verify ranma_cn.sfc
+
+◆ 用法二：一般 patch 工具（Rom Patcher JS / Flips / Lunar IPS）
+
+    1. 先把 1.5MB 原版 ROM 擴成 4MB（後面補 2.5MB 嘅 0x00）
+       例如 Linux/Mac：
+           cp base.sfc base4.sfc
+           truncate -s 4194304 base4.sfc
+       Windows（PowerShell）：
+           Copy-Item base.sfc base4.sfc
+           $fs=[IO.File]::OpenWrite("base4.sfc"); $fs.SetLength(4194304); $fs.Close()
+    2. 載入 base4.sfc → 載入 Ranma_ZH-CN_v2.7.ips → 套用
+    3. 輸出應該係 4,194,304 bytes
+
+◆ 打完應該係
+  大小      4,194,304 bytes (4.00 MB)
+  對映      LoROM
+  CRC32     89adf9df（簡體 CN v2.7）
+  SHA256    583e7321357457d021244b1026e6ec77c46019d1d2d671f51478098b58b5c0b1
+
+  繁體中文 TW v2.7：(Ranma_ZH-TW_v2.7.ips → roms\ranma_tw.sfc)
+  CRC32     c0e0bd78
+  SHA256    9fb7f7e78b1d8f71bfbff08646026868ff5c92dd4fc1a8a4f70eec710e98ef5b
+
+  原版（未打補丁）校驗：
+
+  大小      1,572,864 bytes (1.50 MB)
+  CRC32     b473f453
+  MD5       9cb721e6323e8b0560d8284a70bc871d
+  SHA1      9b5bb4b1d71e9fc566d9f8bb7d16431005d7b701
+  SHA256    98a7d94481ba3caae94693c2d3a28dd54a4388a9d459975999d473becef477b6
