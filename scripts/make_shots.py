@@ -12,7 +12,7 @@ SRC = "/tmp/shots"
 OUT = "/home/ashleyyan/.openclaw/workspace/projects/ranma-recomp/docs/screenshots"
 CJK_TTC = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 CJK_INDEX = 3          # 3 = Noto Sans CJK TC (Traditional Chinese)
-LANGS = [("jp", "日本語 (Original)"), ("cn", "简体中文 (ZH-CN v2.8)"), ("tw", "繁體中文 (ZH-TW v2.8)")]
+LANGS = [("jp", "日本語 (Original)"), ("cn", "简体中文 (ZH-CN v2.10)"), ("tw", "繁體中文 (ZH-TW v2.10)")]
 SCENES = ["01_boot", "03", "04"]
 
 os.makedirs(OUT, exist_ok=True)

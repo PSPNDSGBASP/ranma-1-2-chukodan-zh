@@ -2,7 +2,7 @@
 
 《亂馬1/2 朱貓團的秘寶》（日版原名《らんま1/2 赤猫技風法》，Ranma 1/2 - Akanekodan
 Teki Hihou，Toei 1994）嘅 Windows x64 原生移植（snesrecomp），
-附 **簡體中文 (ZH-CN v2.8)** 同 **繁體中文 (ZH-TW v2.8)** 兩套漢化，開機即揀語言。
+附 **簡體中文 (ZH-CN v2.10)** 同 **繁體中文 (ZH-TW v2.10)** 兩套漢化，開機即揀語言。
 
 ![三語對照](docs/screenshots/compare_three_langs.png)
 
@@ -28,16 +28,16 @@ Teki Hihou，Toei 1994）嘅 Windows x64 原生移植（snesrecomp），
 
 | 語言 | 補丁 | 輸出大小 | CRC32 | SHA256 |
 |---|---|---|---|---|
-| 简体中文 ZH-CN v2.8 | `Ranma_ZH-CN_v2.8.ips` | 4,194,304 | `8de54cc8` | `edb2d324…bc75` |
-| 繁體中文 ZH-TW v2.8 | `Ranma_ZH-TW_v2.8.ips` | 4,194,304 | `03b5ebfc` | `134f8eb0…fd91` |
+| 简体中文 ZH-CN v2.10 | `Ranma_ZH-CN_v2.10.ips` | 4,194,304 | `899a35ec` | `38c45501…79b0d` |
+| 繁體中文 ZH-TW v2.10 | `Ranma_ZH-TW_v2.10.ips` | 4,194,304 | `135c128f` | `d2102269…58b2d` |
 
 > ⚠️ 補丁唔係打落 1.5 MB 原版，而係打落**擴容到 4 MB** 嘅映像
 > （漢化嘅中文字型同新寫嘅 65c816 程式擺喺原版冇嘅 LoROM bank `$30`+）。
 > `patches/ips_tool.py` 會自動做齊「擴容 + 打補丁 + 驗證」，唔使你操心：
 
 ```bash
-python3 patches/ips_tool.py apply "原版.sfc" patches/Ranma_ZH-CN_v2.8.ips roms/ranma_cn.sfc
-python3 patches/ips_tool.py apply "原版.sfc" patches/Ranma_ZH-TW_v2.8.ips roms/ranma_tw.sfc
+python3 patches/ips_tool.py apply "原版.sfc" patches/Ranma_ZH-CN_v2.10.ips roms/ranma_cn.sfc
+python3 patches/ips_tool.py apply "原版.sfc" patches/Ranma_ZH-TW_v2.10.ips roms/ranma_tw.sfc
 python3 patches/ips_tool.py verify roms/ranma_cn.sfc     # 核對 crc32 / sha256
 ```
 

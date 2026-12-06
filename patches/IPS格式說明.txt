@@ -1,7 +1,7 @@
 IPS 補丁格式說明 —— 《亂馬1/2 朱貓團的秘寶》 (《らんま1/2 赤猫技風法》) 漢化
 
 《《亂馬1/2 朱貓團的秘寶》》(Ranma 1/2 - Akanekodan Teki Hihou) 漢化補丁格式
-（簡體 ZH-CN v2.8 / 繁體 ZH-TW v2.8）：
+（簡體 ZH-CN v2.10 / 繁體 ZH-TW v2.10）：
 
   3 bytes  offset  （24-bit big-endian，目標 ROM 內的絕對位置）
   2 bytes  length
@@ -31,11 +31,11 @@ Rom Patcher JS、Flips、Lunar IPS、Mednafen、fceugx、mGBA/VBA 等等
 
 ◆ 用法一：ips_tool.py（推薦，無任何 dependency，python3 就行）
 
-    python3 ips_tool.py apply "原版.sfc" Ranma_ZH-CN_v2.8.ips 輸出.sfc
+    python3 ips_tool.py apply "原版.sfc" Ranma_ZH-CN_v2.10.ips 輸出.sfc
 
     兩個補丁用法一樣，換 IPS 檔名就得：
-      Ranma_ZH-CN_v2.8.ips → ranma_cn.sfc（簡體）
-      Ranma_ZH-TW_v2.8.ips → ranma_tw.sfc（繁體）
+      Ranma_ZH-CN_v2.10.ips → ranma_cn.sfc（簡體）
+      Ranma_ZH-TW_v2.10.ips → ranma_tw.sfc（繁體）
 
     佢會先驗原版 ROM 嘅 CRC32，再擴容、打補丁，最後驗 SNES checksum
     同輸出檔嘅 CRC32/SHA256。
@@ -53,18 +53,18 @@ Rom Patcher JS、Flips、Lunar IPS、Mednafen、fceugx、mGBA/VBA 等等
        Windows（PowerShell）：
            Copy-Item base.sfc base4.sfc
            $fs=[IO.File]::OpenWrite("base4.sfc"); $fs.SetLength(4194304); $fs.Close()
-    2. 載入 base4.sfc → 載入 Ranma_ZH-CN_v2.8.ips → 套用
+    2. 載入 base4.sfc → 載入 Ranma_ZH-CN_v2.10.ips → 套用
     3. 輸出應該係 4,194,304 bytes
 
 ◆ 打完應該係
   大小      4,194,304 bytes (4.00 MB)
   對映      LoROM
-  CRC32     8de54cc8（簡體 CN v2.8）
-  SHA256    edb2d324a7f2c2522524396cdeff2f81e5e6b8cddd6442d38158a27051f3bc75
+  CRC32     899a35ec（簡體 CN v2.10）
+  SHA256    38c455011983f6f60230564e0ba9e1652ad3ffbd8bb35c5f7ecea956a0f79b0d
 
-  繁體中文 TW v2.8：(Ranma_ZH-TW_v2.8.ips → roms\ranma_tw.sfc)
-  CRC32     03b5ebfc
-  SHA256    134f8eb0e227ad99bdc6f5948d24d691ea9d28ab57f505c200158f1bdf56fd91
+  繁體中文 TW v2.10：(Ranma_ZH-TW_v2.10.ips → roms\ranma_tw.sfc)
+  CRC32     135c128f
+  SHA256    d210226927f55e4696a74687ca78fc7f7b4353180910991ac630626adf358b2d
 
   原版（未打補丁）校驗：
 

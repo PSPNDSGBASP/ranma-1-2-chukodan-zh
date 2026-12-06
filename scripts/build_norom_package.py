@@ -69,8 +69,8 @@ echo.
 set SEL=
 set /p SEL=輸入 1 / 2 再按 Enter:
 
-if "%SEL%"=="1" (set IPS=Ranma_ZH-CN_v2.8.ips& set OUT=ranma_cn.sfc& set LANGNAME=简体中文)
-if "%SEL%"=="2" (set IPS=Ranma_ZH-TW_v2.8.ips& set OUT=ranma_tw.sfc& set LANGNAME=繁體中文)
+if "%SEL%"=="1" (set IPS=Ranma_ZH-CN_v2.10.ips& set OUT=ranma_cn.sfc& set LANGNAME=简体中文)
+if "%SEL%"=="2" (set IPS=Ranma_ZH-TW_v2.10.ips& set OUT=ranma_tw.sfc& set LANGNAME=繁體中文)
 if "!IPS!"=="" (
   echo   冇揀到版本，掰啦。
   pause
@@ -146,7 +146,7 @@ def stage():
     # The patches and the patch tool.
     patches = os.path.join(SRC, "patches")
     os.makedirs(patches)
-    for name in ("Ranma_ZH-CN_v2.8.ips", "Ranma_ZH-TW_v2.8.ips", "IPS格式說明.txt"):
+    for name in ("Ranma_ZH-CN_v2.10.ips", "Ranma_ZH-TW_v2.10.ips", "IPS格式說明.txt"):
         src = os.path.join(ROOT, "patches", name)
         if os.path.exists(src):
             shutil.copy2(src, patches)

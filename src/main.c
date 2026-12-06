@@ -51,8 +51,8 @@
  * player may run any of them from the same executable. */
 static const SnesRomRevision kRomRevisions[] = {
   { "Ranma 1/2 - Japanese (original)", "98a7d94481ba3caae94693c2d3a28dd54a4388a9d459975999d473becef477b6", NULL, NULL, NULL },
-  { "Ranma 1/2 - Simplified Chinese (ZH-CN v2.8)", "edb2d324a7f2c2522524396cdeff2f81e5e6b8cddd6442d38158a27051f3bc75", NULL, NULL, NULL },
-  { "Ranma 1/2 - Traditional Chinese (ZH-TW v2.8)", "134f8eb0e227ad99bdc6f5948d24d691ea9d28ab57f505c200158f1bdf56fd91", NULL, NULL, NULL },
+  { "Ranma 1/2 - Simplified Chinese (ZH-CN v2.10)", "38c455011983f6f60230564e0ba9e1652ad3ffbd8bb35c5f7ecea956a0f79b0d", NULL, NULL, NULL },
+  { "Ranma 1/2 - Traditional Chinese (ZH-TW v2.10)", "d210226927f55e4696a74687ca78fc7f7b4353180910991ac630626adf358b2d", NULL, NULL, NULL },
 };
 
 static const SnesDesktopHostGame kGameHost = {
