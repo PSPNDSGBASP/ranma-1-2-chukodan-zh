@@ -28,8 +28,8 @@ echo.
 set SEL=
 set /p SEL=輸入 1 / 2 再按 Enter:
 
-if "%SEL%"=="1" (set IPS=Ranma_ZH-CN.ips& set OUT=ranma_cn.sfc& set LANGNAME=简体中文)
-if "%SEL%"=="2" (set IPS=Ranma_ZH-TW.ips& set OUT=ranma_tw.sfc& set LANGNAME=繁體中文)
+if "%SEL%"=="1" (set IPS=Ranma_ZH-CN_v2.10.ips& set OUT=ranma_cn.sfc& set LANGNAME=简体中文)
+if "%SEL%"=="2" (set IPS=Ranma_ZH-TW_v2.10.ips& set OUT=ranma_tw.sfc& set LANGNAME=繁體中文)
 if "!IPS!"=="" (
   echo   冇揀到版本，掰啦。
   pause
@@ -64,7 +64,7 @@ echo   正在打補丁（會自動把 1.5 MB 原版擴容到 2 MB 再套用 IPS�
 if errorlevel 1 (
   echo.
   echo   補丁失敗。請檢查原版 ROM 係咪乾淨嘅日版 1.5 MB 檔
-  echo   （CRC32 應該係 fb500926）。
+  echo   （CRC32 應該係 b473f453）。
   pause
   exit /b 1
 )
